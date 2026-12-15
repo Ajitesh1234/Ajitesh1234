@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Ajitesh Mohapatra. Quantitative finance, applied ML and safety-critical systems.">
+<rect x="0.5" y="0.5" width="999" height="249" rx="16" fill="#0C181B" stroke="#223E42"/>
+<g font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<text x="56" y="106" font-size="46" font-weight="700" fill="#E8F0F0">Ajitesh Mohapatra</text>
+<text x="58" y="144" font-size="18" fill="#8DA4A6">Quantitative finance, applied ML, safety-critical systems</text>
+<text x="58" y="184" font-size="15" fill="#F2B84B">Built to be tested before it is believed.</text>
+<rect x="628" y="157.3" width="24" height="38.7" rx="3" fill="#2C4F54"/>
+<rect x="660" y="152.0" width="24" height="44.0" rx="3" fill="#2C4F54"/>
+<rect x="692" y="145.0" width="24" height="51.0" rx="3" fill="#2C4F54"/>
+<rect x="724" y="141.4" width="24" height="54.6" rx="3" fill="#2C4F54"/>
+<rect x="756" y="146.7" width="24" height="49.3" rx="3" fill="#2C4F54"/>
+<rect x="788" y="146.7" width="24" height="49.3" rx="3" fill="#2C4F54"/>
+<rect x="820" y="148.5" width="24" height="47.5" rx="3" fill="#2C4F54"/>
+<rect x="852" y="143.2" width="24" height="52.8" rx="3" fill="#2C4F54"/>
+<rect x="884" y="86.0" width="24" height="110.0" rx="3" fill="#F2B84B"/>
+<rect x="916" y="44.6" width="24" height="151.4" rx="3" fill="#F2B84B"/>
+<line x1="622" y1="196.5" x2="946" y2="196.5" stroke="#223E42"/>
+<text x="622" y="220" font-size="11" fill="#8DA4A6">Average 10-day return by predicted decile, Predictor holdout</text>
+</g></svg>
