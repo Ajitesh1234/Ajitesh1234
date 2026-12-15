@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 324" width="280" height="324" role="img" aria-label="RegDrift: Reads an RBI circular and flags which RPA bots just became non-compliant.">
+<rect x="0.5" y="0.5" width="279" height="323" rx="14" fill="#FBFCFD" stroke="#D5DAE1"/>
+<text x="22.0" y="40.0" font-size="20" fill="#101828" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-weight="700">RegDrift</text>
+<circle cx="190.6" cy="35.5" r="3.5" fill="#12A15F"/>
+<text x="258.0" y="40.0" font-size="11.5" fill="#667085" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Live demo</text>
+<rect x="22" y="56" width="236" height="124" rx="9" fill="#F2F4F8"/>
+<g transform="translate(22,56)"><line x1="18" y1="70" x2="218" y2="70" stroke="#B4BCC9" stroke-width="2"/><line x1="28.0" y1="58" x2="28.0" y2="82" stroke="#2F5BEA" stroke-width="3"/><circle cx="218.0" cy="70" r="6" fill="#E8702A"/><line x1="33.0" y1="70" x2="210.0" y2="70" stroke="#E8702A" stroke-width="2" stroke-dasharray="4 3"/><text x="24.0" y="48.0" font-size="10.5" fill="#2F5BEA" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="600">rule: limit 5</text><text x="222.0" y="48.0" font-size="10.5" fill="#E8702A" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="600" text-anchor="end">bot setting: 100</text><text x="123.0" y="102.0" font-size="10.5" fill="#3B4657" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">gap of 95: flagged High</text><text x="228.0" y="118.0" font-size="9.5" fill="#667085" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" font-style="italic">example</text></g>
+<text x="22.0" y="203.0" font-size="13" fill="#3B4657" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Reads an RBI circular and flags</text>
+<text x="22.0" y="221.0" font-size="13" fill="#3B4657" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">which RPA bots just became</text>
+<text x="22.0" y="239.0" font-size="13" fill="#3B4657" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">non-compliant.</text>
+<line x1="22" y1="258" x2="258" y2="258" stroke="#E1E5EB"/>
+<text x="22.0" y="284.0" font-size="20" fill="#101828" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-weight="700">255</text>
+<text x="22.0" y="299.0" font-size="10.5" fill="#667085" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">automated tests</text>
+<text x="140.0" y="284.0" font-size="20" fill="#101828" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-weight="700">44/44</text>
+<text x="140.0" y="299.0" font-size="10.5" fill="#667085" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">hand-labelled verdicts</text>
+<text x="140.0" y="311.5" font-size="10.5" fill="#667085" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">correct</text>
+</svg>
