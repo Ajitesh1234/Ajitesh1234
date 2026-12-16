@@ -3,59 +3,59 @@
 <text x="32" y="44" fill="#E6EDF3" font-size="20" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">FalconX</text>
 <text x="32" y="66" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Joined GitHub 8 years ago</text>
 <text x="32" y="86" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Followed by <tspan fill="#E6EDF3" font-weight="600">1</tspan> user</text>
-<rect x="400" y="34" width="13" height="13" rx="2.5" fill="#0E4429"/>
-<rect x="417" y="34" width="13" height="13" rx="2.5" fill="#161B22"/>
-<rect x="434" y="34" width="13" height="13" rx="2.5" fill="#161B22"/>
-<rect x="451" y="34" width="13" height="13" rx="2.5" fill="#26A641"/>
-<rect x="468" y="34" width="13" height="13" rx="2.5" fill="#39D353"/>
-<rect x="485" y="34" width="13" height="13" rx="2.5" fill="#26A641"/>
-<rect x="502" y="34" width="13" height="13" rx="2.5" fill="#006D32"/>
-<rect x="519" y="34" width="13" height="13" rx="2.5" fill="#0E4429"/>
-<rect x="536" y="34" width="13" height="13" rx="2.5" fill="#0E4429"/>
-<rect x="553" y="34" width="13" height="13" rx="2.5" fill="#0E4429"/>
-<rect x="570" y="34" width="13" height="13" rx="2.5" fill="#006D32"/>
-<rect x="587" y="34" width="13" height="13" rx="2.5" fill="#26A641"/>
-<rect x="604" y="34" width="13" height="13" rx="2.5" fill="#39D353"/>
+<rect x="400" y="34" width="13" height="13" rx="2.5" fill="#484F58"/>
+<rect x="417" y="34" width="13" height="13" rx="2.5" fill="#21262D"/>
+<rect x="434" y="34" width="13" height="13" rx="2.5" fill="#21262D"/>
+<rect x="451" y="34" width="13" height="13" rx="2.5" fill="#B1BAC4"/>
+<rect x="468" y="34" width="13" height="13" rx="2.5" fill="#F0F6FC"/>
+<rect x="485" y="34" width="13" height="13" rx="2.5" fill="#B1BAC4"/>
+<rect x="502" y="34" width="13" height="13" rx="2.5" fill="#6E7681"/>
+<rect x="519" y="34" width="13" height="13" rx="2.5" fill="#484F58"/>
+<rect x="536" y="34" width="13" height="13" rx="2.5" fill="#484F58"/>
+<rect x="553" y="34" width="13" height="13" rx="2.5" fill="#484F58"/>
+<rect x="570" y="34" width="13" height="13" rx="2.5" fill="#6E7681"/>
+<rect x="587" y="34" width="13" height="13" rx="2.5" fill="#B1BAC4"/>
+<rect x="604" y="34" width="13" height="13" rx="2.5" fill="#F0F6FC"/>
 <text x="400" y="72" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Contributed to <tspan fill="#E6EDF3" font-weight="600">15</tspan> repositories</text>
-<text x="32" y="112" fill="#39D353" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Activity</text>
-<rect x="32" y="132" width="5" height="5" rx="1.5" fill="#26A641"/>
-<text x="47" y="140" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">319</tspan> Commits</text>
-<rect x="32" y="155" width="5" height="5" rx="1.5" fill="#26A641"/>
+<text x="32" y="112" fill="#E6EDF3" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Activity</text>
+<rect x="32" y="132" width="5" height="5" rx="1.5" fill="#6E7681"/>
+<text x="47" y="140" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">320</tspan> Commits</text>
+<rect x="32" y="155" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="163" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">0</tspan> Pull requests reviewed</text>
-<rect x="32" y="178" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="32" y="178" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="186" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">4</tspan> Pull requests opened</text>
-<rect x="32" y="201" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="32" y="201" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="209" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">2</tspan> Issues opened</text>
-<text x="400" y="112" fill="#39D353" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Community stats</text>
-<rect x="400" y="132" width="5" height="5" rx="1.5" fill="#26A641"/>
+<text x="400" y="112" fill="#E6EDF3" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Community stats</text>
+<rect x="400" y="132" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="140" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">0</tspan> Member of organizations</text>
-<rect x="400" y="155" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="155" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="163" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">3</tspan> Following</text>
-<rect x="400" y="178" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="178" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="186" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">0</tspan> Sponsoring repositories</text>
-<rect x="400" y="201" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="201" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="209" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">5</tspan> Starred repositories</text>
-<rect x="400" y="224" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="224" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="232" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">2</tspan> Watching repositories</text>
-<text x="32" y="269" fill="#39D353" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">17 Repositories</text>
-<rect x="32" y="289" width="5" height="5" rx="1.5" fill="#26A641"/>
+<text x="32" y="269" fill="#E6EDF3" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">17 Repositories</text>
+<rect x="32" y="289" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="297" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Prefers MIT license</text>
-<rect x="32" y="312" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="32" y="312" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="320" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">5</tspan> Releases</text>
-<rect x="32" y="335" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="32" y="335" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="343" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">0</tspan> Packages</text>
-<rect x="32" y="358" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="32" y="358" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="47" y="366" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">75.6 MB</tspan> used</text>
-<rect x="400" y="289" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="289" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="297" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">0</tspan> Sponsors</text>
-<rect x="400" y="312" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="312" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="320" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">1</tspan> Stargazer</text>
-<rect x="400" y="335" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="335" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="343" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">0</tspan> Forkers</text>
-<rect x="400" y="358" width="5" height="5" rx="1.5" fill="#26A641"/>
+<rect x="400" y="358" width="5" height="5" rx="1.5" fill="#6E7681"/>
 <text x="415" y="366" fill="#8B949E" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#E6EDF3" font-weight="600">2</tspan> Watchers</text>
-<text x="32" y="403" fill="#39D353" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">13 Languages</text>
-<text x="380.0" y="429" fill="#39D353" font-size="12" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Most used languages</text>
+<text x="32" y="403" fill="#E6EDF3" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">13 Languages</text>
+<text x="380.0" y="429" fill="#E6EDF3" font-size="12" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Most used languages</text>
 <clipPath id="bar"><rect x="32" y="439" width="696" height="9" rx="4.5"/></clipPath><g clip-path="url(#bar)">
 <rect x="32.0" y="439" width="499.3" height="9" fill="#A97BFF"/>
 <rect x="530.8" y="439" width="102.9" height="9" fill="#3572A5"/>
