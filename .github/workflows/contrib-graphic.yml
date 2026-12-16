@@ -43,10 +43,12 @@ jobs:
           THEMES = {
               "dark": dict(levels=["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"],
                            edge=0.35, text="#8B949E", side_l=0.72, side_r=0.52, empty_side="#6E7781", empty_top="#D0D7DE",
-                           line="#0D1117", mono=["#21262D", "#484F58", "#6E7681", "#B1BAC4", "#F0F6FC"], bullet="#6E7681"),
+                           line="#0D1117", mono=["#21262D", "#484F58", "#6E7681", "#B1BAC4", "#F0F6FC"], bullet="#6E7681",
+                           strip=["#F0F6FC", "#196C2E", "#2EA043", "#56D364", "#9BE9A8"]),
               "light": dict(levels=["#EBEDF0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
                             edge=0.2, text="#57606A", side_l=0.82, side_r=0.64, empty_side="#AFB8C1", empty_top="#EAEEF2",
-                            line="#FFFFFF", mono=["#EAEEF2", "#AFB8C1", "#8C959F", "#57606A", "#1F2328"], bullet="#8C959F"),
+                            line="#FFFFFF", mono=["#EAEEF2", "#AFB8C1", "#8C959F", "#57606A", "#1F2328"], bullet="#8C959F",
+                            strip=["#EAEEF2", "#9BE9A8", "#40C463", "#30A14E", "#216E39"]),
           }
 
           def fetch(login, token, today):
@@ -171,7 +173,7 @@ jobs:
                   top = max(sums + [1])
                   for i, v in enumerate(sums):
                       lv = 0 if v == 0 else min(4, 1 + int(3.999 * v / top))
-                      p.append(f'<rect x="{R + i * 17}" y="34" width="13" height="13" rx="2.5" fill="{t["mono"][lv]}"/>')
+                      p.append(f'<rect x="{R + i * 17}" y="34" width="13" height="13" rx="2.5" fill="{t["strip"][lv]}"/>')
               if st.get("contributed_to") is not None:
                   p.append(f'<text x="{R}" y="72" fill="{t["text"]}" font-size="13" font-family="{F}">Contributed to '
                            f'<tspan fill="{ink}" font-weight="600">{st["contributed_to"]}</tspan> {plural(st["contributed_to"], "repository", "repositories")}</text>')
