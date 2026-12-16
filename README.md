@@ -33,6 +33,13 @@ isn't loading (DNS, server, ISP blocking, or slow connection).
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+    <img src="assets/stats-light.svg" width="760" alt="GitHub analytics: commits, pull requests, repositories, stars and most used languages" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg">
     <img src="assets/contrib-light.svg" width="760" alt="Isometric contribution calendar: the last 30 days in full colour, earlier weeks fading out" />
   </picture>

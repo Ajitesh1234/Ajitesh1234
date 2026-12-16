@@ -40,6 +40,172 @@ def fetch(login, token, today):
             out[d["date"]] = d["contributionCount"]
     return out
 
+
+def gql(token, query, variables):
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    req = urllib.request.Request("https://api.github.com/graphql", body, {
+        "Authorization": f"bearer {token}", "Content-Type": "application/json",
+        "User-Agent": "contrib-iso"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    if "errors" in data or not data.get("data", {}).get("user"):
+        sys.exit(f"GraphQL error: {data.get('errors') or 'user not found'}")
+    return data["data"]["user"]
+
+def fetch_profile(login, token, exclude):
+    q = """query($login:String!){user(login:$login){name login createdAt
+      followers{totalCount} following{totalCount} organizations{totalCount}
+      starredRepositories{totalCount} watching{totalCount}
+      sponsoring{totalCount} sponsorshipsAsMaintainer{totalCount}
+      contributionsCollection{totalCommitContributions totalPullRequestContributions
+        totalIssueContributions totalPullRequestReviewContributions restrictedContributionsCount
+        commitContributionsByRepository(maxRepositories:100){repository{nameWithOwner}}}
+      repositories(ownerAffiliations:OWNER,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){
+        totalCount
+        nodes{name isFork stargazerCount forkCount diskUsage watchers{totalCount}
+          licenseInfo{spdxId} releases{totalCount}
+          languages(first:12,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}}"""
+    u = gql(token, q, {"login": login})
+    repos = [r for r in u["repositories"]["nodes"] if r["name"] not in exclude and not r["isFork"]]
+    langs, colors, lic = {}, {}, {}
+    for r in repos:
+        for e in r["languages"]["edges"]:
+            n = e["node"]["name"]
+            langs[n] = langs.get(n, 0) + e["size"]
+            colors[n] = e["node"]["color"]
+        if r["licenseInfo"] and r["licenseInfo"]["spdxId"] not in (None, "NOASSERTION"):
+            lic[r["licenseInfo"]["spdxId"]] = lic.get(r["licenseInfo"]["spdxId"], 0) + 1
+    c = u["contributionsCollection"]
+    st = {
+        "name": u["name"] or u["login"], "created": u["createdAt"][:10],
+        "followers": u["followers"]["totalCount"], "following": u["following"]["totalCount"],
+        "orgs": u["organizations"]["totalCount"], "starred": u["starredRepositories"]["totalCount"],
+        "watching": u["watching"]["totalCount"], "sponsoring": u["sponsoring"]["totalCount"],
+        "sponsors": u["sponsorshipsAsMaintainer"]["totalCount"],
+        "commits": c["totalCommitContributions"] + c["restrictedContributionsCount"],
+        "reviews": c["totalPullRequestReviewContributions"],
+        "prs": c["totalPullRequestContributions"], "issues": c["totalIssueContributions"],
+        "contributed_to": len(c["commitContributionsByRepository"]),
+        "repos": len(repos), "stars": sum(r["stargazerCount"] for r in repos),
+        "forks": sum(r["forkCount"] for r in repos),
+        "watchers": sum(r["watchers"]["totalCount"] for r in repos),
+        "releases": sum(r["releases"]["totalCount"] for r in repos),
+        "disk_kb": sum(r["diskUsage"] or 0 for r in repos),
+        "license": max(lic, key=lic.get) if lic else None,
+        "languages": langs, "language_colors": colors,
+    }
+    try:  # packages need an extra token scope; leave the row out if unavailable
+        pq = "query($login:String!){user(login:$login){packages(first:1){totalCount}}}"
+        st["packages"] = gql(token, pq, {"login": login})["packages"]["totalCount"]
+    except BaseException:
+        st["packages"] = None
+    return st
+
+def years_ago(created, today):
+    y = today.year - int(created[:4]) - ((today.month, today.day) < (int(created[5:7]), int(created[8:10])))
+    return "less than a year ago" if y < 1 else f"{y} year{'s' if y != 1 else ''} ago"
+
+def render_stats(st, today, theme, counts=None):
+    t = THEMES[theme]
+    dark = theme == "dark"
+    ink = "#E6EDF3" if dark else "#1F2328"
+    card = "#0D1117" if dark else "#FFFFFF"
+    line = "#30363D" if dark else "#D0D7DE"
+    head = t["levels"][4] if dark else t["levels"][4]
+    F = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
+    W = 760
+    L, R = 32, 400
+    def esc(x): return str(x).replace("&", "&amp;").replace("<", "&lt;")
+    def block(x, y, title, items):
+        out = [f'<text x="{x}" y="{y}" fill="{head}" font-size="14" font-weight="600" font-family="{F}">{title}</text>']
+        k = 0
+        for val, label in items:
+            if val is None: continue
+            yy = y + 28 + k * 23
+            out.append(f'<rect x="{x}" y="{yy - 8}" width="5" height="5" rx="1.5" fill="{t["levels"][3]}"/>')
+            out.append(f'<text x="{x + 15}" y="{yy}" fill="{t["text"]}" font-size="13" font-family="{F}">'
+                       f'<tspan fill="{ink}" font-weight="600">{esc(val)}</tspan> {esc(label)}</text>')
+            k += 1
+        return out, k
+    plural = lambda n, one, many: one if n == 1 else many
+    p = []
+    # header
+    p.append(f'<text x="{L}" y="44" fill="{ink}" font-size="20" font-weight="700" font-family="{F}">{esc(st["name"])}</text>')
+    p.append(f'<text x="{L}" y="66" fill="{t["text"]}" font-size="13" font-family="{F}">Joined GitHub {years_ago(st["created"], today)}</text>')
+    p.append(f'<text x="{L}" y="86" fill="{t["text"]}" font-size="13" font-family="{F}">Followed by '
+             f'<tspan fill="{ink}" font-weight="600">{st["followers"]}</tspan> {plural(st["followers"], "user", "users")}</text>')
+    # recent 13 weeks strip, one square per week
+    if counts:
+        sums = []
+        for wk in range(12, -1, -1):
+            sums.append(sum(counts.get((today - dt.timedelta(days=wk * 7 + d)).isoformat(), 0) for d in range(7)))
+        top = max(sums + [1])
+        for i, v in enumerate(sums):
+            lv = 0 if v == 0 else min(4, 1 + int(3.999 * v / top))
+            p.append(f'<rect x="{R + i * 17}" y="34" width="13" height="13" rx="2.5" fill="{t["levels"][lv]}"/>')
+    if st.get("contributed_to") is not None:
+        p.append(f'<text x="{R}" y="72" fill="{t["text"]}" font-size="13" font-family="{F}">Contributed to '
+                 f'<tspan fill="{ink}" font-weight="600">{st["contributed_to"]}</tspan> {plural(st["contributed_to"], "repository", "repositories")}</text>')
+    y0 = 112
+    a, na = block(L, y0, "Activity", [(st["commits"], "Commits"), (st["reviews"], "Pull requests reviewed"),
+                  (st["prs"], "Pull requests opened"), (st["issues"], "Issues opened")])
+    b, nb = block(R, y0, "Community stats", [(st["orgs"], "Member of organizations"), (st["following"], "Following"),
+                  (st["sponsoring"], "Sponsoring repositories"), (st["starred"], "Starred repositories"),
+                  (st["watching"], "Watching repositories")])
+    p += a + b
+    y1 = y0 + 28 + max(na, nb) * 23 + 14
+    lic = f'Prefers {st["license"]} license' if st.get("license") else None
+    disk = st.get("disk_kb", 0) / 1024
+    p.append(f'<text x="{L}" y="{y1}" fill="{head}" font-size="14" font-weight="600" font-family="{F}">{st["repos"]} Repositories</text>')
+    left = [(st["releases"], plural(st["releases"], "Release", "Releases")),
+            (st.get("packages"), "Packages"), (f"{disk:.1f} MB", "used")]
+    right = [(st["sponsors"], "Sponsors"), (st["stars"], plural(st["stars"], "Stargazer", "Stargazers")),
+             (st["forks"], plural(st["forks"], "Forker", "Forkers")), (st["watchers"], plural(st["watchers"], "Watcher", "Watchers"))]
+    items = []
+    k = 0
+    def row(x, yy, val, label, strong=True):
+        return [f'<rect x="{x}" y="{yy - 8}" width="5" height="5" rx="1.5" fill="{t["levels"][3]}"/>',
+                f'<text x="{x + 15}" y="{yy}" fill="{t["text"]}" font-size="13" font-family="{F}">'
+                + (f'<tspan fill="{ink}" font-weight="600">{esc(val)}</tspan> ' if val != "" else "") + f'{esc(label)}</text>']
+    yy = y1 + 28
+    ly = []
+    if lic: ly.append(("", lic))
+    ly += [(v, l) for v, l in left if v is not None]
+    for i, (v, l) in enumerate(ly): p += row(L, yy + i * 23, v, l)
+    for i, (v, l) in enumerate(right): p += row(R, yy + i * 23, v, l)
+    y2 = yy + max(len(ly), len(right)) * 23 + 14
+    # languages
+    langs = sorted(st["languages"].items(), key=lambda kv: -kv[1])
+    total = sum(v for _, v in langs) or 1
+    cols = st.get("language_colors", {})
+    fallback = ["#39D353", "#26A641", "#238636", "#8B949E", "#58A6FF", "#D29922", "#F0883E", "#BC8CFF"]
+    def col(i, n): return cols.get(n) or fallback[i % len(fallback)]
+    p.append(f'<text x="{L}" y="{y2}" fill="{head}" font-size="14" font-weight="600" font-family="{F}">{len(langs)} Languages</text>')
+    p.append(f'<text x="{W / 2}" y="{y2 + 26}" fill="{head}" font-size="12" text-anchor="middle" font-family="{F}">Most used languages</text>')
+    shown = langs[:8]
+    x = float(L); bw = W - 2 * L
+    p.append(f'<clipPath id="bar"><rect x="{L}" y="{y2 + 36}" width="{bw}" height="9" rx="4.5"/></clipPath><g clip-path="url(#bar)">')
+    for i, (n, v) in enumerate(langs):
+        w = bw * v / total
+        p.append(f'<rect x="{x:.1f}" y="{y2 + 36}" width="{w + 0.5:.1f}" height="9" fill="{col(i, n)}"/>')
+        x += w
+    p.append("</g>")
+    lx, ry = float(L), y2 + 66
+    for i, (n, v) in enumerate(shown):
+        label = esc(n)
+        wlab = 18 + len(label) * 6.6 + 22
+        if lx + wlab > W - L:
+            lx = float(L); ry += 22
+        p.append(f'<circle cx="{lx + 5:.1f}" cy="{ry - 4}" r="5" fill="{col(i, n)}"/>')
+        p.append(f'<text x="{lx + 16:.1f}" y="{ry}" fill="{t["text"]}" font-size="12" font-family="{F}">{label}</text>')
+        lx += wlab
+    H = ry + 24
+    head_svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+                f'aria-label="GitHub analytics: activity, community, repositories and most used languages">',
+                f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{card}" stroke="{line}"/>']
+    return "\n".join(head_svg + p + ["</svg>"])
+
+
 def mix(hex_color, f):
     h = hex_color.lstrip("#")
     r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -121,6 +287,8 @@ def main():
     ap.add_argument("--out", default="assets")
     ap.add_argument("--data", help="JSON file of {date: count} instead of the API")
     ap.add_argument("--today", help="override today (YYYY-MM-DD), for tests")
+    ap.add_argument("--stats-data", help="JSON file of profile stats instead of the API (previews)")
+    ap.add_argument("--exclude-repos", default="", help="comma-separated repo names to leave out of totals")
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
     if a.data:
@@ -129,7 +297,13 @@ def main():
         tok = os.environ.get("GH_TOKEN")
         if not tok: sys.exit("Set GH_TOKEN (a token with read:user for private contributions).")
         counts = fetch(a.login, tok, today)
+    if a.stats_data:
+        stats = json.load(open(a.stats_data))
+    else:
+        stats = fetch_profile(a.login, os.environ["GH_TOKEN"], set(filter(None, a.exclude_repos.split(","))))
     os.makedirs(a.out, exist_ok=True)
+    for th in THEMES:
+        open(os.path.join(a.out, f"stats-{th}.svg"), "w").write(render_stats(stats, today, th, counts))
     for th in THEMES:
         open(os.path.join(a.out, f"contrib-{th}.svg"), "w").write(render(counts, today, th))
     print("wrote", a.out)
