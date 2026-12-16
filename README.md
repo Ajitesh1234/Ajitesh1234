@@ -29,5 +29,14 @@ isn't loading (DNS, server, ISP blocking, or slow connection).
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 
+## 📊 GitHub analytics
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg">
+    <img src="assets/contrib-light.svg" width="760" alt="Isometric contribution calendar: the last 30 days in full colour, earlier weeks fading out" />
+  </picture>
+</p>
+
 ## 📫 Reach me
   <a href="mailto:ajitesh2004@gmail.com">ajitesh2004@gmail.com</a>
