@@ -41,7 +41,7 @@ isn't loading (DNS, server, ISP blocking, or slow connection).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg">
-    <img src="assets/contrib-light.svg" width="760" alt="Isometric contribution calendar: the last 30 days in full colour, earlier weeks fading out" />
+    <img src="assets/contrib-light.svg" width="760" alt="Isometric contribution calendar: last 30 days " />
   </picture>
 </p>
 
