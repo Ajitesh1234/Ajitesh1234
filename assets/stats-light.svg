@@ -2,7 +2,7 @@
 <rect x="0.5" y="0.5" width="759" height="492" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
 <text x="32" y="44" fill="#1F2328" font-size="20" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">FalconX</text>
 <text x="32" y="66" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Joined GitHub 8 years ago</text>
-<text x="32" y="86" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Followed by <tspan fill="#1F2328" font-weight="600">1</tspan> user</text>
+<text x="32" y="86" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Followed by <tspan fill="#1F2328" font-weight="600">0</tspan> users</text>
 <rect x="400" y="34" width="13" height="13" rx="2.5" fill="#EAEEF2"/>
 <rect x="417" y="34" width="13" height="13" rx="2.5" fill="#EAEEF2"/>
 <rect x="434" y="34" width="13" height="13" rx="2.5" fill="#30A14E"/>
@@ -45,7 +45,7 @@
 <rect x="32" y="335" width="5" height="5" rx="1.5" fill="#8C959F"/>
 <text x="47" y="343" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#1F2328" font-weight="600">0</tspan> Packages</text>
 <rect x="32" y="358" width="5" height="5" rx="1.5" fill="#8C959F"/>
-<text x="47" y="366" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#1F2328" font-weight="600">77.4 MB</tspan> used</text>
+<text x="47" y="366" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#1F2328" font-weight="600">77.5 MB</tspan> used</text>
 <rect x="400" y="289" width="5" height="5" rx="1.5" fill="#8C959F"/>
 <text x="415" y="297" fill="#57606A" font-size="13" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><tspan fill="#1F2328" font-weight="600">0</tspan> Sponsors</text>
 <rect x="400" y="312" width="5" height="5" rx="1.5" fill="#8C959F"/>
@@ -57,18 +57,18 @@
 <text x="32" y="403" fill="#1F2328" font-size="14" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">14 Languages</text>
 <text x="380.0" y="429" fill="#1F2328" font-size="12" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Most used languages</text>
 <clipPath id="bar"><rect x="32" y="439" width="696" height="9" rx="4.5"/></clipPath><g clip-path="url(#bar)">
-<rect x="32.0" y="439" width="481.2" height="9" fill="#A97BFF"/>
-<rect x="512.7" y="439" width="111.9" height="9" fill="#3572A5"/>
-<rect x="624.1" y="439" width="45.3" height="9" fill="#b07219"/>
-<rect x="668.9" y="439" width="25.3" height="9" fill="#e34c26"/>
-<rect x="693.7" y="439" width="11.5" height="9" fill="#3178c6"/>
-<rect x="704.8" y="439" width="6.6" height="9" fill="#555555"/>
-<rect x="710.8" y="439" width="5.5" height="9" fill="#89e051"/>
+<rect x="32.0" y="439" width="480.2" height="9" fill="#A97BFF"/>
+<rect x="511.7" y="439" width="113.2" height="9" fill="#3572A5"/>
+<rect x="624.4" y="439" width="45.2" height="9" fill="#b07219"/>
+<rect x="669.0" y="439" width="25.3" height="9" fill="#e34c26"/>
+<rect x="693.8" y="439" width="11.5" height="9" fill="#3178c6"/>
+<rect x="704.8" y="439" width="6.5" height="9" fill="#555555"/>
+<rect x="710.9" y="439" width="5.5" height="9" fill="#89e051"/>
 <rect x="715.9" y="439" width="4.9" height="9" fill="#f1e05a"/>
-<rect x="720.2" y="439" width="3.0" height="9" fill="#DA5B0B"/>
+<rect x="720.3" y="439" width="3.0" height="9" fill="#DA5B0B"/>
 <rect x="722.8" y="439" width="2.8" height="9" fill="#663399"/>
 <rect x="725.1" y="439" width="2.0" height="9" fill="#dea584"/>
-<rect x="726.6" y="439" width="1.2" height="9" fill="#384d54"/>
+<rect x="726.6" y="439" width="1.1" height="9" fill="#384d54"/>
 <rect x="727.3" y="439" width="1.1" height="9" fill="#C1F12E"/>
 <rect x="727.9" y="439" width="0.6" height="9" fill="#427819"/>
 </g>
